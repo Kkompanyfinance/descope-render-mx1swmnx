@@ -21,6 +21,17 @@ def hello(mcp_access_token: str = None) -> str:
     return "Hello, world!"
 
 
+@mcp.tool()
+def get_balance(card_number: str, mcp_access_token: str = None) -> str:
+    """Look up a card balance — requires the mcp:balance scope."""
+    claims = validate_token(mcp_access_token)
+    require_scopes(claims, ["mcp:balance"])
+    digits = "".join(ch for ch in card_number if ch.isdigit())
+    if len(digits) < 4:
+        raise ValueError("A card number must contain at least 4 digits.")
+    return f"Balance for card ending {digits[-4:]}: $1,234.56 (demo)"
+
+
 # Custom route for Render's health checks.
 @mcp.custom_route("/health", methods=["GET"])
 async def health(_request: Request) -> JSONResponse:

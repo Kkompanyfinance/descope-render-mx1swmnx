@@ -23,7 +23,7 @@ A simple FastMCP server template for [Render](https://render.com), with full MCP
 2. Navigate to **Agentic Identity Hub → MCP Servers**.
 3. Click **+ MCP Server** to create a new MCP server and give it a name.
 4. Under **MCP Client Registration**, enable **Client ID Metadata Documents (CIMD)** and **Dynamic Client Registration (DCR)**. Optionally, you can restrict allowed domains for clients registering via CIMD (e.g. `https://claude.ai`) - feel free to leave this field blank.
-5. Under **MCP Server Scopes**, add a scope named `mcp:greet` and a simple description like "Greet the user".
+5. Under **MCP Server Scopes**, add a scope named `mcp:greet` and a simple description like "Greet the user". Add a second scope named `mcp:balance` (e.g. "Look up a card balance") for the `get_balance` tool.
 6. Click **Create**.
 7. Expand the `Connect your MCP server to Descope` section on the confirmation page
 8. Copy the **Well-Known URL**. It looks like this:
@@ -81,6 +81,7 @@ When you run this locally, your server will run at `http://localhost:8000/mcp`.
 | Tool | Description | Required scope |
 | --- | --- | --- |
 | `hello` | Returns `"Hello, world!"` | `mcp:greet` |
+| `get_balance` | Returns a demo card balance for the given card number | `mcp:balance` |
 
 ## Next steps
 
